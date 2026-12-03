@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e6ee">
+<title>Zunaira Zone | Your Style, Your Elegance</title>
+<style>
+:root{--pink:#f8e6ee;--pink2:#f3cbdc;--rose:#a94f76;--gold:#b58a45;--ink:#392630;--cream:#fffaf7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Sans Bengali',sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(120deg,#f9e7ee,#fff8f1);padding:16px 5%;border-bottom:1px solid #ead8d0;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-family:Georgia,serif;font-size:27px;color:var(--rose);font-weight:bold}.tag{font-size:11px;color:var(--gold);letter-spacing:2px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:14px}
+.cartbtn,.primary{background:var(--rose);color:white;border:0;padding:11px 17px;border-radius:24px;cursor:pointer}
+.hero{padding:58px 6%;background:linear-gradient(110deg,#f8e6ee 0%,#fff7ef 65%,#f4e2c5 100%);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,64px);line-height:1.05;color:#91415f;margin:8px 0}.hero p{max-width:520px;line-height:1.7}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero-art{min-height:280px;border-radius:48% 48% 18px 18px;background:linear-gradient(145deg,#f3cbdc,#dca8bb 55%,#e7c98f);display:flex;align-items:center;justify-content:center;color:white;font:italic 30px Georgia;text-align:center;padding:20px}
+section{padding:42px 5%}.sectionhead{text-align:center;margin-bottom:24px}.sectionhead h2{font: bold 32px Georgia;color:#91415f;margin:0 0 8px}.sectionhead p{color:#806b73}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0}.filter{border:1px solid #d9b7c5;background:white;color:#91415f;border-radius:20px;padding:8px 15px;cursor:pointer}.filter.active{background:#91415f;color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:white;border:1px solid #f0e2e7;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #6d3b4b0c}.photo{height:235px;background:linear-gradient(135deg,#f7e5ec,#f4dfc5);display:flex;align-items:center;justify-content:center;color:#9b6d7f;font-size:14px;text-align:center;padding:15px}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:15px}.info h3{margin:0 0 7px;font-size:17px}.price{color:var(--rose);font-weight:bold;margin:8px 0 12px}.actions{display:flex;gap:8px}.actions button{flex:1;border:0;border-radius:20px;padding:10px;cursor:pointer}.add{background:#f6e3eb;color:#91415f}.buy{background:var(--gold);color:white}
+.note{background:#fff3f6;border:1px solid #f0d6e1;border-radius:14px;padding:18px;line-height:1.7}
+footer{background:#4b303d;color:#fff1f6;padding:30px 5%;text-align:center}footer a{color:#f3d7a5}
+.modal{display:none;position:fixed;inset:0;background:#24151dcc;z-index:10;align-items:center;justify-content:center;padding:16px}.panel{background:white;border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}.panel h2{color:#91415f;margin-top:0}.field{width:100%;padding:12px;border:1px solid #e5cdd7;border-radius:9px;margin:7px 0 12px}.checkoutrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:38px 6%}.hero-art{min-height:170px}.products{grid-template-columns:repeat(2,1fr)}.photo{height:180px}.top{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}}
+@media(max-width:430px){.products{grid-template-columns:1fr 1fr;gap:10px}.photo{height:145px}.info{padding:10px}.info h3{font-size:14px}.actions{flex-direction:column}.brand{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Zunaira Zone</div><div class="tag">YOUR STYLE, YOUR ELEGANCE</div></div><nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="cartbtn" onclick="openCart()">Cart (<span id="count">0</span>)</button></div></header>
+<main>
+<section class="hero" id="home"><div><div class="eyebrow">THE NEW FEMININE EDIT</div><h1>Style that feels<br>like you.</h1><p>প্রতিদিনের সাজে একটু elegance। পছন্দের Tops, Long Shirts ও Pants খুঁজে নাও Zunaira Zone-এ।</p><a href="#shop"><button class="primary">Shop Collection</button></a></div><div class="hero-art">Zunaira<br>Zone ✦</div></section>
+<section id="shop"><div class="sectionhead"><h2>Shop Our Collection</h2><p>নতুন কালেকশন থেকে পছন্দের পোশাক বেছে নাও</p></div><div class="filters"><button class="filter active" onclick="filterProducts('All',this)">All</button><button class="filter" onclick="filterProducts('Tops',this)">Tops</button><button class="filter" onclick="filterProducts('Long Shirts',this)">Long Shirts</button><button class="filter" onclick="filterProducts('Pants',this)">Pants</button></div><div class="products" id="products"></div></section>
+<section id="about"><div class="sectionhead"><h2>About Zunaira Zone</h2><p>Fashion made lovely, simple and comfortable.</p></div><div class="note">Zunaira Zone-এ স্বাগতম! এখানে মেয়েদের stylish Tops, Long Shirts ও Pants পাওয়া যাবে। পণ্যের ছবি, সাইজ, রঙ ও দাম জানতে আমাদের সঙ্গে যোগাযোগ করো।</div></section>
+<section id="contact"><div class="sectionhead"><h2>Order & Payment</h2></div><div class="note"><b>Payment options</b><br>• Cash on Delivery<br>• bKash<br>• Nagad<br><small>নোট: bKash/Nagad নম্বর ও পেমেন্ট নির্দেশনা দোকানের মালিক যোগ করবেন। আপাতত WhatsApp-এ অর্ডার পাঠানো যাবে।</small></div></section>
+</main>
+<footer><div class="brand" style="color:#f2c9d9">Zunaira Zone</div><p>Your Style, Your Elegance</p><p>For orders: WhatsApp number will be added here</p><small>© 2026 Zunaira Zone. All rights reserved.</small></footer>
+<div class="modal" id="cartModal"><div class="panel"><div style="display:flex;justify-content:space-between"><h2>Your Order</h2><button onclick="closeCart()" style="border:0;background:none;font-size:24px">×</button></div><div id="cartItems"></div><div class="checkoutrow"><b>Total</b><b id="total">৳0</b></div><label>তোমার নাম</label><input class="field" id="customer" placeholder="নাম লিখো"><label>মোবাইল নম্বর</label><input class="field" id="phone" placeholder="01XXXXXXXXX"><label>ঠিকানা</label><textarea class="field" id="address" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা"></textarea><label>পেমেন্ট পদ্ধতি</label><select class="field" id="payment"><option>Cash on Delivery</option><option>bKash</option><option>Nagad</option></select><button class="primary" style="width:100%" onclick="sendOrder()">Send order on WhatsApp</button><p style="font-size:12px;color:#866f79">WhatsApp নম্বর সেট না করা পর্যন্ত অর্ডার পাঠানো যাবে না।</p></div></div>
+<script>
+const WHATSAPP_NUMBER = "8801XXXXXXXXX"; // এখানে নিজের WhatsApp নম্বর বসাও: 8801XXXXXXXXX
+const products = [
+ {id:1,name:"Everyday Chic Top",category:"Tops",price:650},
+ {id:2,name:"Classic Long Shirt",category:"Long Shirts",price:950},
+ {id:3,name:"Elegant Wide-Leg Pants",category:"Pants",price:850},
+ {id:4,name:"Soft Pink Top",category:"Tops",price:720},
+ {id:5,name:"Casual Long Shirt",category:"Long Shirts",price:890},
+ {id:6,name:"Comfort Fit Pants",category:"Pants",price:780}
+];
+let cart=[];
+function render(list=products){document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="photo">তোমার পণ্যের ছবি<br>এখানে যোগ করো</div><div class="info"><h3>${p.name}</h3><div style="font-size:12px;color:#947d86">${p.category}</div><div class="price">৳${p.price}</div><div class="actions"><button class="add" onclick="add(${p.id})">Add to Cart</button><button class="buy" onclick="add(${p.id});openCart()">Order</button></div></div></article>`).join('')}
+function filterProducts(c,b){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(c==='All'?products:products.filter(p=>p.category===c))}
+function add(id){let p=products.find(x=>x.id===id);cart.push(p);document.getElementById('count').textContent=cart.length}
+function openCart(){document.getElementById('cartModal').style.display='flex';let grouped={};cart.forEach(p=>grouped[p.name]=(grouped[p.name]||{p,n:0}).n++);document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="checkoutrow"><span>${p.name}</span><b>৳${p.price}</b></div>`).join(''):'তোমার কার্ট এখনো খালি';document.getElementById('total').textContent='৳'+cart.reduce((s,p)=>s+p.price,0)}
+function closeCart(){document.getElementById('cartModal').style.display='none'}
+function sendOrder(){if(!cart.length)return alert('কার্টে পণ্য যোগ করো');if(WHATSAPP_NUMBER.includes('X'))return alert('প্রথমে ওয়েবসাইটের কোডে নিজের WhatsApp নম্বর বসাতে হবে।');let msg='Zunaira Zone Order%0A'+cart.map(p=>`${p.name} - ৳${p.price}`).join('%0A')+`%0A মোট: ৳${cart.reduce((s,p)=>s+p.price,0)}%0Aনাম: ${encodeURIComponent(document.getElementById('customer').value)}%0Aফোন: ${encodeURIComponent(document.getElementById('phone').value)}%0Aঠিকানা: ${encodeURIComponent(document.getElementById('address').value)}%0APayment: ${encodeURIComponent(document.getElementById('payment').value)}`;window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg,'_blank')}
+render();
+</script>
+</body></html>
